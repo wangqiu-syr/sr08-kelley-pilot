@@ -1,0 +1,2 @@
+# Keep the engine byte-exact on every checkout, so the SHA-256 values in engines/sr08/PROVENANCE.md verify.
+engines/** -text
