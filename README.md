@@ -2,6 +2,8 @@
 
 Qiu Wang, Syracuse University · Version 1.0.0 · December 2026 · **[Read the report](report/report.md)** ([PDF](report/report.pdf))
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25312325.svg)](https://doi.org/10.5281/zenodo.25312325)
+
 This repository is the replication package for the report. The study itself, with its question, design, results and discussion, is in [report/report.md](report/report.md). This README says how to reproduce the numbers in it. The simulation engine is the rebuild of Stuart and Rubin's (2008) simulation, [sr08-replication v1.1.0](https://github.com/wangqiu-syr/sr08-replication) (Wang, 2026a; https://doi.org/10.5281/zenodo.24412461), used unchanged.
 
 ## Key findings
@@ -97,7 +99,7 @@ Code, documentation and analyses were developed with Claude (Anthropic) as a cod
 
 ## How to cite
 
-Report and code: Wang, Q. (2026). *Kelley scores in the Stuart–Rubin local/non-local matching design: A pilot study under equal reliability* (Version 1.0.0) [Computer software and report]. https://github.com/wangqiu-syr/sr08-kelley-pilot
+Code and data: Wang, Q. (2026). *Kelley scores in the Stuart–Rubin local/non-local matching design: A pilot study under equal reliability* [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25312325 (all versions; v1.0.0: https://doi.org/10.5281/zenodo.25312326)
 
 Please also cite Stuart and Rubin (2008) and the engine:
 

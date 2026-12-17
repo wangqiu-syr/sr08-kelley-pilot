@@ -1,6 +1,6 @@
 # Kelley scores in the Stuart–Rubin local/non-local matching design: A pilot study under equal reliability
 
-[Qiu Wang](https://orcid.org/0000-0003-1635-8050) (Syracuse University) · Version 1.0.0 · December 2026 · https://github.com/wangqiu-syr/sr08-kelley-pilot
+[Qiu Wang](https://orcid.org/0000-0003-1635-8050) (Syracuse University) · Version 1.0.0 · December 2026 · Code and data: https://doi.org/10.5281/zenodo.25312325 (https://github.com/wangqiu-syr/sr08-kelley-pilot)
 
 Text and figures: [CC BY 4.0](../LICENSE-report). Code: [MIT](../LICENSE). How to reproduce every number: the [README](../README.md).
 
