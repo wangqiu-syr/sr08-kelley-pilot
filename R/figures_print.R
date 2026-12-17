@@ -8,7 +8,7 @@
 #   results_full.rds      one row per condition (Figures 2-4)
 #   reps_extract.rds      per-replication estimate, CI-covers-0 and C1-pair gap (Figures 6, S1-S4)
 #   settings_v4/          per-replication checkpoints of the three Figure 5 conditions
-# Figures 2-4, S2 and S3 leave out the 60 conditions with a = 0 at delta1 = 0 (240 conditions remain
+# Figures 2-4, 6, S1, S2 and S3 leave out the 60 conditions with a = 0 at delta1 = 0 (240 conditions remain
 # there; all 1,500 at delta1 > 0): with a = 0 and delta1 = 0 the outcome is constant, every estimate
 # is 0 and every interval counts as covering, so these conditions carry no information on bias or coverage.
 # Differences from the original figures (R/me_plots.R):
@@ -148,7 +148,7 @@ done("fig04_split.png")
 ex <- readRDS(file.path(src, "reps_extract.rds")); k <- ex$key
 k$d1g <- ifelse(k$d1 == 0, "d1 = 0", "d1 > 0"); nr <- nrow(ex$est)
 cm <- colMeans(ex$est); cv <- apply(ex$est, 2, var); pc <- colMeans(ex$cov)
-info <- !(k$a == 0 & k$d1 == 0)                # Figures S2 and S3: a = 0 left out at delta1 = 0
+info <- !(k$a == 0 & k$d1 == 0)                # Figures 6 and S1-S3: a = 0 left out at delta1 = 0
 grp <- function(g, mu, m, r) if (r == 1) which(k$rho == 1 & k$d1g == g & info) else
   which(k$rho == r & k$d1g == g & k$mu_C2 == mu & k$method == m & info)
 agg <- do.call(rbind, lapply(names(lab_d1), function(g) do.call(rbind, lapply(c("T", "C1"), function(mu)
@@ -159,26 +159,27 @@ agg <- do.call(rbind, lapply(names(lab_d1), function(g) do.call(rbind, lapply(c(
   }))))))))
 
 violin <- function(x, v, col, lim, w = 0.2) {
-  v <- v[v >= lim[1] & v <= lim[2]]
+  md <- median(v)                                  # median of all replications (as in docs/figure_numbers.md)
+  v <- v[v >= lim[1] & v <= lim[2]]                 # the shape shows the trimmed range
   bw <- 0.9 * min(sd(v), IQR(v) / 1.34) * 20000^(-1/5)     # bandwidth of a 20,000-point sample (as in the original)
   if (!is.finite(bw) || bw <= 0) bw <- 0.9 * sd(v) * 20000^(-1/5)
   dd <- density(v, bw = bw, n = 512, from = min(v), to = max(v))
   h <- dd$y / max(dd$y) * w
   polygon(c(x - h, rev(x + h)), c(dd$x, rev(dd$x)), col = tcol(col, 0.35), border = col)
-  segments(x - w * 0.6, median(v), x + w * 0.6, median(v), col = col, lwd = 2)
+  segments(x - w * 0.6, md, x + w * 0.6, md, col = col, lwd = 2)
 }
 xpos <- function(r) match(r, RHO)
 
 # Supplementary Figure S1: distribution of estimates (all replications, outer 1% trimmed)
-lim <- quantile(as.vector(ex$est), c(0.005, 0.995))
+lim <- quantile(as.vector(ex$est[, info]), c(0.005, 0.995))
 open_png("figS1_estimates.png", 3.4); layout(matrix(c(1, 2, 3, 3), 2, byrow = TRUE), heights = c(1, 0.16))
 par_std(mar = c(3.4, 4.6, 1.8, 0.8))
 for (g in names(lab_d1)) {
   plot(NA, xlim = c(0.5, 4.5), ylim = lim, xaxt = "n", xlab = xlab_rho, ylab = "", main = lab_d1[[g]]); ytitle("ATT estimate (truth = 0)")
   axis(1, at = 1:4, labels = c("1", ".9", ".8", ".7")); abline(h = 0, lwd = 1.2)
-  violin(1, as.vector(ex$est[, which(k$rho == 1 & k$d1g == g)]), COL[["truex"]], lim)
+  violin(1, as.vector(ex$est[, which(k$rho == 1 & k$d1g == g & info)]), COL[["truex"]], lim)
   for (r in RHO[-1]) for (m in c("W", "kelley"))
-    violin(xpos(r) + if (m == "W") -0.19 else 0.19, as.vector(ex$est[, which(k$rho == r & k$d1g == g & k$method == m)]), COL[[m]], lim)
+    violin(xpos(r) + if (m == "W") -0.19 else 0.19, as.vector(ex$est[, which(k$rho == r & k$d1g == g & k$method == m & info)]), COL[[m]], lim)
 }
 legend_row(legend = c("True X", "W", "Kelley score"), fill = tcol(COL[c("truex", "W", "kelley")], 0.35),
            border = COL[c("truex", "W", "kelley")], ncol = 3)
@@ -232,7 +233,7 @@ done("fig05_zip.png")
 # Figure 6: paired differences Delta = W estimate - Kelley-score estimate (all pairs; D in the code)
 key <- function(b, r, mu, m) match(paste(b, r, mu, m), paste(k$base_id, k$rho, k$mu_C2, k$method))
 Dall <- function(g, mu, r) {
-  w <- which(k$rho == r & k$d1g == g & k$mu_C2 == mu & k$method == "W")
+  w <- which(k$rho == r & k$d1g == g & k$mu_C2 == mu & k$method == "W" & info)
   as.vector(ex$est[, w] - ex$est[, key(k$base_id[w], r, mu, "kelley")])
 }
 dl <- list(); for (g in names(lab_d1)) for (mu in c("T", "C1")) for (r in RHO[-1]) dl[[paste(g, mu, r)]] <- Dall(g, mu, r)

@@ -320,7 +320,7 @@ $\delta_1 > 0$. Without the strongly curved conditions ($a = \pm 1$) the same su
 shown for comparison only: the pooled version, $100\,(1 - |\bar{e}^K|/|\bar{e}^W|)$ over all replications (85% to 99%), is
 inflated because $W$'s bias changes sign with $a$, and the mean absolute version, $100\,(1 - \operatorname{mean}_s|\bar{e}^K_s|/\operatorname{mean}_s|\bar{e}^W_s|)$
 over conditions where $W$'s bias exceeds two MCSEs (69% to 73%), is biased by noise in small condition biases. The paired difference $\Delta = (W \text{ estimate}) - (\text{Kelley-score estimate})$ on the same draws has a standardized
-mean of 0.11 to 0.27 at $\delta_1 = 0$ and 0.35 to 0.44 at $\delta_1 > 0$, larger when C2 sits at the C1 mean and as
+mean of 0.12 to 0.30 at $\delta_1 = 0$ and 0.35 to 0.44 at $\delta_1 > 0$, larger when C2 sits at the C1 mean and as
 reliability falls (Figure 6). Matching on the Kelley score removed about two-thirds of the root-mean-square
 measurement-error bias of matching on $W$.
 
@@ -330,7 +330,7 @@ measurement-error bias of matching on $W$.
 
 ![Violins of the paired difference between the W and Kelley-score estimates by reliability and C2 location, at delta1 = 0 and delta1 > 0](figures/fig06_paired_D.png)
 
-*Note.* The paired difference $\Delta$ is the $W$ estimate minus the Kelley-score estimate in the same replication of the same base condition, so the two share every random draw. Violins pool conditions and use all pairs, with the outer 1% trimmed and the kernel bandwidth fixed at the rule-of-thumb value for 20,000 points. The bar marks the median. Dark grey is C2 at the T mean and light grey C2 at the C1 mean. Both panels share one vertical scale (outcome units). The standardized mean differences are in Section 4.7.
+*Note.* The paired difference $\Delta$ is the $W$ estimate minus the Kelley-score estimate in the same replication of the same base condition, so the two share every random draw. Violins pool conditions (240 at $\delta_1 = 0$, where $a = 0$ is left out, and 1,500 at $\delta_1 > 0$) and use all pairs, with the outer 1% trimmed and the kernel bandwidth fixed at the rule-of-thumb value for 20,000 points. The bar marks the median of all pairs. Dark grey is C2 at the T mean and light grey C2 at the C1 mean. Both panels share one vertical scale (outcome units). The standardized mean differences are in Section 4.7.
 
 ## 5. Discussion
 
