@@ -25,20 +25,21 @@ ATT estimator at $\rho = .7$ (true $X$: $\rho = 1$), from Table 3 of the report.
 | 0 | C1 mean | $W$ | 0.141 | 0.372 | 0.404 | 22.2 |
 | 0 | T mean | Kelley score | 0.004 | 0.095 | 0.198 | 80.2 |
 | 0 | T mean | $W$ | 0.053 | 0.306 | 0.351 | 27.8 |
-| 0 | — | true $X$ | 0.004 | 0.005 | 0.008 | 96.2 |
+| 0 | — | true $X$ | 0.004 | 0.005 | 0.008 | — |
 | $> 0$ | C1 mean | Kelley score | −0.210 | 0.234 | 0.299 | 45.3 |
 | $> 0$ | C1 mean | $W$ | −0.025 | 0.335 | 0.365 | 29.1 |
 | $> 0$ | T mean | Kelley score | −0.224 | 0.232 | 0.304 | 44.7 |
 | $> 0$ | T mean | $W$ | −0.096 | 0.289 | 0.336 | 34.5 |
-| $> 0$ | — | true $X$ | −0.207 | 0.207 | 0.214 | 28.7 |
+| $> 0$ | — | true $X$ | −0.207 | 0.207 | 0.214 | — |
 
-240 conditions per row at $\delta_1 = 0$ and 1,500 at $\delta_1 > 0$, 500 replications each. At $\delta_1 = 0$ the 60 conditions with $a = 0$, where the outcome is constant and every estimate is 0, are left out. Monte Carlo SEs are at most 0.0007 for bias and |bias|, 0.0012 for RMSE and 0.11 percentage points for coverage.
+240 conditions per row at $\delta_1 = 0$ and 1,500 at $\delta_1 > 0$, 500 replications each. At $\delta_1 = 0$ the 60 conditions with $a = 0$, where the outcome is constant and every estimate is 0, are left out. Monte Carlo SEs are at most 0.0007 for bias and |bias|, 0.0012 for RMSE and 0.11 percentage points for coverage. True $X$ ($\rho = 1$) is an infeasible reference; because the outcome has no residual variance, its coverage is not a check of its standard error and is not tabulated.
 
 ## Repository layout
 
 ```
 README.md          this file: the replication guide
 report/            report.md, report.pdf, figures/ (Figures 1–6, PNG, 300 dpi)
+report/pdf/        build scripts for report.pdf (pandoc and Chromium) and their README
 R/                 sr08_me.R (the study), me_summarize.R, me_plots.R, me_tests.R,
                    figures_print.R, pilot_measures.R, figure_numbers.R, rho1_release_check.R
 engines/sr08/      sr08-replication v1.1.0 engine, unchanged (PROVENANCE.md with SHA-256)
