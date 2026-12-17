@@ -9,7 +9,7 @@ results/**/*.out
 results/**/*.err
 # Large per-condition table written by R/pilot_measures.R (regenerated)
 docs/pilot_measures_settings.csv
-# Never commit: correspondence
+# Local files that are never committed
 private/
 *.msg
 *.eml
