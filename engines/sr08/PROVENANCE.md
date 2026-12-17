@@ -10,6 +10,7 @@ The files in this folder are copied unchanged from wangqiu-syr/sr08-replication,
 | LICENSE | MIT, as in sr08-replication |
 
 - Code DOI (concept): 10.5281/zenodo.24186060
+- Code DOI (version 1.1.0, the release used here): 10.5281/zenodo.24412461
 - Report: Wang (2026), EdArXiv, doi:10.35542/osf.io/ehmcu
 
 R/sr08_appendixB.R is the engine; R/sr08_me.R sources it. results_all.rds is the engine's published

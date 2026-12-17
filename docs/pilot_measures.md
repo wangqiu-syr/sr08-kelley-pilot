@@ -5,6 +5,7 @@ Cell entries are means over the conditions in the cell; the MCSE of a cell mean 
 |bias| is the mean over conditions of |condition bias|. |Std. bias| = 100 x |bias| / EmpSE per condition. ModSE = sqrt(mean Rubin T). SE ratio = ModSE / EmpSE.
 RMSE and EmpSE are per-condition values averaged over conditions (me_results.md pools them as root mean squares, so its values are larger).
 'EmpSE = 0': conditions with a = 0 and delta1 = 0, where Y does not depend on X and every estimate is 0; they are left out of |std. bias| and the SE ratio.
+All other outcome columns include them (Stuart and Rubin's convention), so at delta1 = 0 the cells average 300 conditions. The report's Table 3, Figures 2-4 and Section 4.6 leave them out at delta1 = 0 (240 conditions), so its delta1 = 0 bias, |bias|, RMSE and coverage differ from Tables A, C and D. The true-X gaps (Table B) do not depend on the outcome.
 Coverage: 95% Rubin's-rules interval qbar +/- t(df) sqrt(T). Truth = 0 in every condition.
 
 ## Table A. By delta1 group, C2 location, reliability and method

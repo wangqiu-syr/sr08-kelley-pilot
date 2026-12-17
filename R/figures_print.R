@@ -4,9 +4,13 @@
 #   (no code labels), no in-image figure titles, legends in their own row (no overlap),
 #   colours as in the original figures: W red, Kelley score blue, true X black.
 # Reads results/me/ (read-only); writes PNGs to report/figures/ (Figures 1-6) and docs/figures/ (S1-S4).
-#   me_summary_short.csv  cell means by method x rho x B x d1 x mu_C2  (Figures 1-4)
+#   me_summary_short.csv  cell means by method x rho x B x d1 x mu_C2  (Figure 1)
+#   results_full.rds      one row per condition (Figures 2-4)
 #   reps_extract.rds      per-replication estimate, CI-covers-0 and C1-pair gap (Figures 6, S1-S4)
 #   settings_v4/          per-replication checkpoints of the three Figure 5 conditions
+# Figures 2-4, S2 and S3 leave out the 60 conditions with a = 0 at delta1 = 0 (240 conditions remain
+# there; all 1,500 at delta1 > 0): with a = 0 and delta1 = 0 the outcome is constant, every estimate
+# is 0 and every interval counts as covering, so these conditions carry no information on bias or coverage.
 # Differences from the original figures (R/me_plots.R):
 #   violins (Figures 6, S1) use ALL replications instead of a 20,000 subsample, so no random numbers
 #   are drawn and the bars match the medians in docs/figure_numbers.md. The kernel
@@ -20,7 +24,7 @@ src  <- if (length(args)) args[1] else file.path("results", "me")
 fig  <- file.path("report", "figures"); dir.create(fig, recursive = TRUE, showWarnings = FALSE)
 sup  <- file.path("docs", "figures");   dir.create(sup, recursive = TRUE, showWarnings = FALSE)
 fpath <- function(file) file.path(if (startsWith(file, "figS")) sup else fig, file)   # S1-S4 go to docs/figures/
-for (f in c("me_summary_short.csv", "reps_extract.rds", "settings_v4"))
+for (f in c("me_summary_short.csv", "results_full.rds", "reps_extract.rds", "settings_v4"))
   if (!file.exists(file.path(src, f))) stop(file.path(src, f), " not found: run R/sr08_me.R full, R/me_summarize.R and R/me_plots.R first")
 
 RHO  <- c(1, 0.9, 0.8, 0.7)
@@ -71,8 +75,16 @@ two_panel <- function(file, d, v, ylim, ylab, ref, reflty = 1) {
   done(file)
 }
 
+# Figures 2-4 use the informative conditions only (a = 0 left out at delta1 = 0; see the header)
+f <- readRDS(file.path(src, "results_full.rds")); f <- f[!(f$d1 == 0 & f$a == 0), ]
+f$d1g <- ifelse(f$d1 == 0, "d1 = 0", "d1 > 0")
+tx <- f[f$rho == 1, ]                          # true X: one run per base condition, drawn on every line
+f <- rbind(f[f$rho < 1, ], do.call(rbind, lapply(c("W", "kelley"), function(m) do.call(rbind,
+  lapply(c("T", "C1"), function(mu) transform(tx, method = m, mu_C2 = mu))))))
+avg_info <- function(v) aggregate(f[v], f[c("d1g", "method", "mu_C2", "rho")], mean)
+
 # Figure 2: signed bias
-d <- avg("bias", c("d1g", "method", "mu_C2", "rho"))
+d <- avg_info("bias")
 two_panel("fig02_bias.png", d, "bias", range(c(0, d$bias)) + c(-0.01, 0.01), "Signed ATT bias", 0)
 
 # Figure 1: true-X gap in C1 pairs by B
@@ -104,11 +116,11 @@ getx2 <- function(b, m) { x <- d[d$B == b & d$method == m, ]; x <- x[order(-x$rh
 gap_panels("fig01_gap.png", getx2, c(0, 0.46), "True-X gap, C1 pairs")
 
 # Figure 3: coverage
-d <- avg("coverage", c("d1g", "method", "mu_C2", "rho"))
-two_panel("fig03_coverage.png", d, "coverage", c(25, 100), "Coverage of 95% interval, %", 95, 2)
+d <- avg_info("coverage")
+two_panel("fig03_coverage.png", d, "coverage", c(20, 100), "Coverage of 95% interval, %", 95, 2)
 
 # Figure 4: bias split into C1-pair and C2-match parts
-d <- avg(c("bias", "bias_c1", "bias_c2"), c("d1g", "mu_C2", "method", "rho"))
+d <- avg_info(c("bias", "bias_c1", "bias_c2"))
 open_png("fig04_split.png", 6.0); layout(matrix(c(1, 2, 3, 4, 5, 5), 3, byrow = TRUE), heights = c(1, 1, 0.22))
 par_std(mar = c(4.2, 4.6, 1.8, 0.6))
 yl <- range(c(0, d$bias_c1, d$bias_c2, d$bias)) * 1.1
@@ -136,8 +148,9 @@ done("fig04_split.png")
 ex <- readRDS(file.path(src, "reps_extract.rds")); k <- ex$key
 k$d1g <- ifelse(k$d1 == 0, "d1 = 0", "d1 > 0"); nr <- nrow(ex$est)
 cm <- colMeans(ex$est); cv <- apply(ex$est, 2, var); pc <- colMeans(ex$cov)
-grp <- function(g, mu, m, r) if (r == 1) which(k$rho == 1 & k$d1g == g) else
-  which(k$rho == r & k$d1g == g & k$mu_C2 == mu & k$method == m)
+info <- !(k$a == 0 & k$d1 == 0)                # Figures S2 and S3: a = 0 left out at delta1 = 0
+grp <- function(g, mu, m, r) if (r == 1) which(k$rho == 1 & k$d1g == g & info) else
+  which(k$rho == r & k$d1g == g & k$mu_C2 == mu & k$method == m & info)
 agg <- do.call(rbind, lapply(names(lab_d1), function(g) do.call(rbind, lapply(c("T", "C1"), function(mu)
   do.call(rbind, lapply(c("W", "kelley"), function(m) do.call(rbind, lapply(RHO, function(r) {
     j <- grp(g, mu, m, r); S <- length(j)
@@ -192,7 +205,7 @@ band_fig <- function(file, v, se, ylim, ylab, ref, reflty) {
   done(file)
 }
 band_fig("figS2_bias_mcse.png", "bias", "mcse_b", range(c(0, agg$bias)) + c(-0.01, 0.01), "Signed ATT bias", 0, 1)
-band_fig("figS3_coverage_mcse.png", "cov", "mcse_c", c(25, 100), "Coverage of 95% interval, %", 95, 2)
+band_fig("figS3_coverage_mcse.png", "cov", "mcse_c", c(20, 100), "Coverage of 95% interval, %", 95, 2)
 
 # Figure 5: zip plot, one condition
 pick <- function(rho, m) k$id[which(k$rho == rho & k$B == 1 & k$s2t == 1.5 & k$a == 0.5 & k$d1 == 0 &

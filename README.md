@@ -1,40 +1,38 @@
 # Kelley scores in the Stuart–Rubin local/non-local matching design: A pilot study under equal reliability
 
-Qiu Wang, Syracuse University · Version 1.0.0 · [month] 2026 · **[Read the report](report/report.md)** ([PDF](report/report.pdf))
+Qiu Wang, Syracuse University · Version 1.0.0 · December 2026 · **[Read the report](report/report.md)** ([PDF](report/report.pdf))
 
-[Zenodo DOI badge placeholder]
-
-This repository is the replication package for the report. The study itself, with its question, design, results and discussion, is in [report/report.md](report/report.md). This README says how to reproduce the numbers in it. The simulation engine is the rebuild of Stuart and Rubin's (2008) simulation, [sr08-replication v1.1.0](https://github.com/wangqiu-syr/sr08-replication) (Wang, 2026; https://doi.org/10.5281/zenodo.24186060), used unchanged.
+This repository is the replication package for the report. The study itself, with its question, design, results and discussion, is in [report/report.md](report/report.md). This README says how to reproduce the numbers in it. The simulation engine is the rebuild of Stuart and Rubin's (2008) simulation, [sr08-replication v1.1.0](https://github.com/wangqiu-syr/sr08-replication) (Wang, 2026a; https://doi.org/10.5281/zenodo.24412461), used unchanged.
 
 ## Key findings
 
-Stuart and Rubin (2008) match treated units first to local controls and then, for units with no close local match, to a non-local pool, with an adjustment for the local/non-local difference d. This pilot adds measurement error to the matching covariate, with the same reliability ρ in every group. It compares matching on the observed covariate W with matching on the group-specific Kelley score (Kelley, 1947).
+Stuart and Rubin (2008) match treated units first to local controls and then, for units with no close local match, to a non-local pool, with an adjustment for the local/non-local difference $d$. This pilot adds measurement error to the matching covariate, with the same reliability $\rho$ in every group. It compares matching on the observed covariate $W$ with matching on the group-specific Kelley score (Kelley, 1947).
 
-- **The gap follows theory.** Matching on W leaves a gap in true X of (1 − ρ) times the group difference in every set of matched pairs, and the gap biases the average treatment effect on the treated (ATT).
-- **The Kelley score removes the gap.** It removes the gap in every set of pairs. With a correct d model it cuts the ATT bias several-fold and raises coverage at ρ = .7 from about 40% to about 84%.
+- **The gap follows theory.** Matching on $W$ leaves a gap in true $X$ of $(1 - \rho)$ times the group difference in every set of matched pairs, and the gap biases the average treatment effect on the treated (ATT).
+- **The Kelley score removes the gap.** It removes the gap in every set of pairs. With a correct $d$ model it cuts the mean absolute ATT bias about threefold and raises coverage at $\rho = .7$ from about 25% to about 80%.
 - **Two shortfalls remain.**
   - Bias remains where the outcome is curved and the groups' true-score variances differ.
   - Rubin's standard errors are about 10% too small.
-- **Extrapolation dominates when d varies with X.** The true d varies with X (δ₁ up to 1.25), but the d model fitted is constant. That model's extrapolation bias is then the largest error for every method. W's smaller signed bias there comes from two errors offsetting, not from better balance.
+- **Extrapolation dominates when $d$ varies with $X$.** The true $d$ varies with $X$ ($\delta_1$ up to 1.25), but the $d$ model fitted is constant. That model's extrapolation bias is then the largest error for every method. $W$'s smaller signed bias there comes from two errors offsetting, not from better balance.
 
 ## Results
 
-ATT estimator at ρ = .7 (true X: ρ = 1), from Table 3 of the report. δ₁ = 0: the d model is correct; δ₁ > 0: d varies with X and the fitted d model is constant. The true ATT is 0.
+ATT estimator at $\rho = .7$ (true $X$: $\rho = 1$), from Table 3 of the report. $\delta_1 = 0$: the $d$ model is correct; $\delta_1 > 0$: $d$ varies with $X$ and the fitted $d$ model is constant. The true ATT is 0.
 
-| δ₁ | C2 location | Method | Bias | \|Bias\| | RMSE | Coverage, % |
+| $\delta_1$ | C2 location | Method | Bias | \|Bias\| | RMSE | Coverage, % |
 | --- | --- | --- | --- | --- | --- | --- |
-| 0 | C1 mean | Kelley score | 0.017 | 0.093 | 0.160 | 83.9 |
-| 0 | C1 mean | W | 0.113 | 0.298 | 0.323 | 37.8 |
-| 0 | T mean | Kelley score | 0.003 | 0.076 | 0.158 | 84.2 |
-| 0 | T mean | W | 0.042 | 0.245 | 0.280 | 42.2 |
-| 0 | — | true X | 0.003 | 0.004 | 0.006 | 97.0 |
-| > 0 | C1 mean | Kelley score | −0.210 | 0.234 | 0.299 | 45.3 |
-| > 0 | C1 mean | W | −0.025 | 0.335 | 0.365 | 29.1 |
-| > 0 | T mean | Kelley score | −0.224 | 0.232 | 0.304 | 44.7 |
-| > 0 | T mean | W | −0.096 | 0.289 | 0.336 | 34.5 |
-| > 0 | — | true X | −0.207 | 0.207 | 0.214 | 28.7 |
+| 0 | C1 mean | Kelley score | 0.021 | 0.116 | 0.201 | 79.8 |
+| 0 | C1 mean | $W$ | 0.141 | 0.372 | 0.404 | 22.2 |
+| 0 | T mean | Kelley score | 0.004 | 0.095 | 0.198 | 80.2 |
+| 0 | T mean | $W$ | 0.053 | 0.306 | 0.351 | 27.8 |
+| 0 | — | true $X$ | 0.004 | 0.005 | 0.008 | 96.2 |
+| $> 0$ | C1 mean | Kelley score | −0.210 | 0.234 | 0.299 | 45.3 |
+| $> 0$ | C1 mean | $W$ | −0.025 | 0.335 | 0.365 | 29.1 |
+| $> 0$ | T mean | Kelley score | −0.224 | 0.232 | 0.304 | 44.7 |
+| $> 0$ | T mean | $W$ | −0.096 | 0.289 | 0.336 | 34.5 |
+| $> 0$ | — | true $X$ | −0.207 | 0.207 | 0.214 | 28.7 |
 
-300 conditions per row at δ₁ = 0 and 1,500 at δ₁ > 0, 500 replications each. Monte Carlo SEs are at most 0.0005 for bias and |bias|, 0.001 for RMSE and 0.1 percentage points for coverage.
+240 conditions per row at $\delta_1 = 0$ and 1,500 at $\delta_1 > 0$, 500 replications each. At $\delta_1 = 0$ the 60 conditions with $a = 0$, where the outcome is constant and every estimate is 0, are left out. Monte Carlo SEs are at most 0.0007 for bias and |bias|, 0.0012 for RMSE and 0.11 percentage points for coverage.
 
 ## Repository layout
 
@@ -98,13 +96,13 @@ Code, documentation and analyses were developed with Claude (Anthropic) as a cod
 
 ## How to cite
 
-Report and code: Wang, Q. (2026). *Kelley scores in the Stuart–Rubin local/non-local matching design: A pilot study under equal reliability* (Version 1.0.0) [Computer software and report]. Zenodo. [DOI]
+Report and code: Wang, Q. (2026). *Kelley scores in the Stuart–Rubin local/non-local matching design: A pilot study under equal reliability* (Version 1.0.0) [Computer software and report]. https://github.com/wangqiu-syr/sr08-kelley-pilot
 
 Please also cite Stuart and Rubin (2008) and the engine:
 
 > Stuart, E. A., & Rubin, D. B. (2008). Matching with multiple control groups with adjustment for group differences. *Journal of Educational and Behavioral Statistics, 33*(3), 279–306. https://doi.org/10.3102/1076998607306078
 >
-> Wang, Q. (2026). *Matching with local and non-local control groups: An R rebuild of Stuart and Rubin's (2008) simulation* (Version 1.1.0). Zenodo. https://doi.org/10.5281/zenodo.24186060
+> Wang, Q. (2026a). *Matching with local and non-local control groups: An R rebuild of Stuart and Rubin's (2008) simulation* (Version 1.1.0) [Computer software and report]. Zenodo. https://doi.org/10.5281/zenodo.24412461
 
 ## License
 

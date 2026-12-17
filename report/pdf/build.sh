@@ -16,7 +16,7 @@ tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
 
 cd "$root/report"
 REPO_BLOB="https://github.com/$repo/blob/$ref/" pandoc report.md \
-  -f gfm+implicit_figures -t html5 --standalone --embed-resources --section-divs \
+  -f gfm+implicit_figures -t html5 --mathml --standalone --embed-resources --section-divs \
   --lua-filter "$here/filter.lua" --css "$here/style.css" \
   -M lang=en -M pagetitle="$title" -o "$tmp/report.html"
 node "$here/print.js" "$tmp/report.html" "$root/report/report.pdf" \

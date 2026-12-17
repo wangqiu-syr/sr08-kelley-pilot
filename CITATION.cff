@@ -3,7 +3,8 @@ message: "If you use the report, its results or the code, please cite this relea
 type: software
 title: "Kelley scores in the Stuart–Rubin local/non-local matching design: A pilot study under equal reliability"
 version: "1.0.0"
-# date-released and doi are added at release
+date-released: "2026-12-16"
+# doi is added after Zenodo mints it (next commit)
 # Zenodo reads a single license string. The code is MIT (LICENSE); the report text and
 # figures are CC BY 4.0 (LICENSE-report).
 license: MIT
@@ -42,7 +43,7 @@ references:
         given-names: Qiu
     version: "1.1.0"
     year: 2026
-    doi: "10.5281/zenodo.24186060"
+    doi: "10.5281/zenodo.24412461"
   - type: book
     title: "Fundamentals of statistics"
     authors:

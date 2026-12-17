@@ -17,6 +17,6 @@ It needs pandoc 3 or later and Node with Playwright. `REF` sets the GitHub ref t
 
 ## How the committed report.pdf was built
 
-The committed `report/report.pdf` was built on Windows without Node or Playwright. The pandoc step was the same as in `build.sh` (same options, `filter.lua` and `style.css`; pandoc 3.4). Headless Chrome then printed the page, with the footer and margins of `print.js` given as print CSS (`@page` margin boxes). Liberation Serif was not installed, so the text is set in Times New Roman.
+The committed `report/report.pdf` was built on Windows without Node or Playwright. The pandoc step was the same as in `build.sh` (same options, including `--mathml` for the equations, `filter.lua` and `style.css`; pandoc 3.4). Headless Chrome then printed the page, with the footer and margins of `print.js` given as print CSS (`@page` margin boxes). Liberation Serif was not installed, so the text is set in Times New Roman.
 
 On a machine with Node and Playwright, `bash report/pdf/build.sh` reproduces the same report; the font may differ (Liberation Serif where it is installed).

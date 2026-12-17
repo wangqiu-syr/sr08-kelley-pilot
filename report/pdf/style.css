@@ -11,7 +11,7 @@ p { margin: 0 0 6pt; orphans: 3; widows: 3; text-align: justify; hyphens: auto; 
 ul, ol { margin: 0 0 6pt; padding-left: 18pt; }
 li { margin: 0 0 2pt; }
 a { color: #1a4f8b; text-decoration: none; }
-code { font-family: "Liberation Mono", "DejaVu Sans Mono", monospace; font-size: 0.88em; }
+code { font-family: "Liberation Mono", "DejaVu Sans Mono", monospace; font-size: max(8pt, 0.88em); }
 section#abstract { margin: 0 0.35in 10pt; padding: 8pt 12pt; border-top: 0.75pt solid #999; border-bottom: 0.75pt solid #999; }
 section#abstract h2 { margin-top: 0; font-size: 11pt; text-align: center; }
 table { border-collapse: collapse; width: 100%; margin: 10pt 0 8pt; break-inside: avoid; font-family: "Liberation Sans", "DejaVu Sans", sans-serif; font-size: 8pt; line-height: 1.3; }
@@ -30,3 +30,9 @@ figure + p { font-size: 9pt; }
 .float { break-inside: avoid; margin: 10pt 0 8pt; }
 .float table, .float figure { margin-bottom: 4pt; }
 .float > p { font-size: 9pt; text-align: left; }
+/* Math (pandoc --mathml): sub- and superscripts no smaller than 8 pt. */
+math { font-size: 1em; }
+msub > :not(:first-child), msup > :not(:first-child), msubsup > :not(:first-child) { font-size: max(8pt, 0.75em); }
+.nobr { white-space: nowrap; }
+/* Figure 4 at 5 in, so that it fits under Section 4.5 instead of leaving most of a page blank. */
+figure img[alt^="Signed ATT bias split"] { max-height: 5in; }

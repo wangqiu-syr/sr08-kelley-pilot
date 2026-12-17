@@ -8,8 +8,62 @@
 -- 3. Otherwise, an image alone in a paragraph becomes a figure captioned by its
 --    alt text, and a bold "Table N. ..." paragraph just above a table becomes
 --    the table's caption.
+-- 4. Math (with --mathml): texmath marks every bracket pair stretchy and sets
+--    exp, Var and mean as operators, which Chromium prints with wide gaps. Plain
+--    brackets and upright function names keep the spacing of the TeX source.
+--    A leading relation ($> 0$) loses its left space, and punctuation next to a
+--    formula stays on its line.
 
 local base = os.getenv("REPO_BLOB")
+
+function Math(el)
+  local html = pandoc.write(pandoc.Pandoc({ pandoc.Plain({ el }) }), "html5",
+    { html_math_method = "mathml" })
+  html = html:gsub('<mo stretchy="true" form="prefix">', '<mo stretchy="false">')
+  html = html:gsub('<mo stretchy="true" form="postfix">', '<mo stretchy="false">')
+  -- an operator with a subscript (\operatorname{mean}_s): keep the subscript as the msub's second child
+  html = html:gsub("<msub><mo>(%a%a+)</mo>(.-)</msub>", "<mrow><msub><mi>%1</mi>%2</msub><mo>&#x2061;</mo></mrow>")
+  html = html:gsub("<mo>(%a%a+)</mo>", "<mi>%1</mi><mo>&#x2061;</mo>")
+  html = html:gsub("<mi>(\206[\147-\169])</mi>", '<mi mathvariant="normal">%1</mi>')  -- upright capital Greek, as in TeX
+  html = html:gsub("^(<math[^>]*><semantics><mrow>)<mo>(&[lg]t;)</mo>", '%1<mo lspace="0">%2</mo>')
+  return pandoc.RawInline("html", html)
+end
+
+local function is_math(x)
+  return x and x.t == "RawInline" and x.format == "html" and x.text:match("^<math") ~= nil
+end
+
+function Inlines(inls)
+  local out = pandoc.Inlines({})
+  local i = 1
+  while i <= #inls do
+    local x = inls[i]
+    if is_math(x) then
+      local pre, post = "", ""
+      local last = out[#out]
+      if last and last.t == "Str" then
+        local head, tail = last.text:match("^(.-)([%(%[]+)$")
+        if tail then
+          pre = tail
+          if head == "" then out:remove(#out) else last.text = head end
+        end
+      end
+      local nxt = inls[i + 1]
+      if nxt and nxt.t == "Str" then
+        local p, rest = nxt.text:match("^([%.,;:%)%]]+)(.*)$")
+        if p then
+          post = p
+          if rest == "" then i = i + 1 else nxt.text = rest end
+        end
+      end
+      out:insert(pandoc.RawInline("html", '<span class="nobr">' .. pre .. x.text .. post .. "</span>"))
+    else
+      out:insert(x)
+    end
+    i = i + 1
+  end
+  return out
+end
 
 function Link(el)
   local t = el.target
